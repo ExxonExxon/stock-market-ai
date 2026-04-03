@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-dotenv
+google-generativeai
+pandas
+httpx
+sqlalchemy
+pydantic-settings
+yfinance
+colorama

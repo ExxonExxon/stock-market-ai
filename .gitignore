@@ -1,0 +1,111 @@
+# Python cache and temporary files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-eggs/
+
+# Virtual environment
+*.egg-info/
+.installed_packages/
+venv/
+env/
+ENV/
+VENV/
+venv.bak/
+venv.bak/
+.venv/
+.venv/
+.venv.bak/
+.venv.bak/
+env.bak/
+env.bak/
+ENV.bak/
+ENV.bak/
+venv/
+venv/
+.venv/
+.venv/
+.venv.bak/
+.venv.bak/
+
+# IDE/Editor specific
+.idea/
+.vscode/
+*.sublime-workspace
+*.sublime-project
+.project
+.pydevproject
+.project
+.pydevproject
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+stock_ai.db
+
+# Log files
+*.log
+
+# Secrets / sensitive data (DO NOT COMMIT)
+.env
+secrets.json
+
+# Build artifacts
+*.o
+*.so
+build/
+dist/
+wheels/
+
+# Testing artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.o
+*.so
+build/
+dist/
+wheels/
+
+# Secrets / sensitive data (DO NOT COMMIT)
+.env
+secrets.json
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+stock_ai.db
