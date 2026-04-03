@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     """
     
     # Local AI settings (for Ollama)
-    local_ai_model_name: str = "llama3.2" # Default model
+    local_ai_model_name: str = "llama3.1" # Default model
     local_ai_url: str = "http://localhost:11434/api/generate" # Default Ollama endpoint
 
     # Database connection string (default is local SQLite)

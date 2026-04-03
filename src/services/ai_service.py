@@ -29,24 +29,26 @@ class LocalAIService:
         successes = db.query(Experience).filter(Experience.outcome == "Success").order_by(Experience.created_at.desc()).limit(5).all()
         failures = db.query(Experience).filter(Experience.outcome == "Failure").order_by(Experience.created_at.desc()).limit(5).all()
         
-        memory_context = "HISTORICAL MEMORY (Lessons from past trades):
-"
+        # Fixed: Use triple quotes for multi-line strings
+        memory_context = """HISTORICAL MEMORY (Lessons from past trades):
+- Initializing learning weights...
+"""
+            
         for exp in successes:
-            memory_context += f"- SUCCESS: {exp.lesson}
-"
-            if exp.correction_strategy: memory_context += f"  (Strategy: {exp.correction_strategy})
-"
+            memory_context += f"- SUCCESS: {exp.lesson}\n"
+            if exp.correction_strategy: 
+                memory_context += f"  (Strategy: {exp.correction_strategy})\n"
+        
         for exp in failures:
-            memory_context += f"- FAILURE: {exp.lesson}
-"
-            if exp.correction_strategy: memory_context += f"  (Correction needed: {exp.correction_strategy})
-"
+            memory_context += f"- FAILURE: {exp.lesson}\n"
+            if exp.correction_strategy: 
+                memory_context += f"  (Correction needed: {exp.correction_strategy})\n"
 
         technique_library = get_technique_prompt()
 
         news_context = "No recent news available."
-        if news_data: news_context = "
-".join([f"- {n.get('title')}" for n in news_data])
+        if news_data: 
+            news_context = "\n".join([f"- {n.get('title')}" for n in news_data])
 
         prompt = f"""
         Identity: Professional High-Frequency Quantitative Trader with Reinforcement Learning.
@@ -87,21 +89,27 @@ class LocalAIService:
         }}
         """
 
-        payload = {"model": self.model_name, "prompt": prompt, "stream": False, "format": "json"}
+        payload = {
+            "model": self.model_name, 
+            "prompt": prompt, 
+            "stream": False, 
+            "format": "json"
+        }
 
         try:
             with httpx.Client(timeout=90.0) as client:
                 response = client.post(self.url, json=payload)
                 response.raise_for_status()
                 result = response.json()
+                # Safely parse the response string back into a JSON object
                 return json.loads(result.get("response", "{}"))
         except Exception as e:
             logger.error(f"Local AI 'Brain' Deep Reasoning Error: {e}")
             return None
 
     def get_post_mortem(self, original_prediction: dict, actual_price: float, percent_change: float):
-        outcome = "Success" if percent_change > 0 and original_prediction['action'] == "Buy" else "Failure"
-        if original_prediction['action'] == "Sell":
+        outcome = "Success" if percent_change > 0 and original_prediction.get('action') == "Buy" else "Failure"
+        if original_prediction.get('action') == "Sell":
             outcome = "Success" if percent_change < 0 else "Failure"
         
         prompt = f"""
@@ -118,11 +126,16 @@ class LocalAIService:
         RESPOND ONLY AS JSON:
         {{
             "analysis": "Detailed breakdown of the success or failure",
-            "correction_strategy": "Concrete advice for the future (e.g., 'During high volatility, prioritize News Sentiment over RSI')"
+            "correction_strategy": "Concrete advice for the future"
         }}
         """
 
-        payload = {"model": self.model_name, "prompt": prompt, "stream": False, "format": "json"}
+        payload = {
+            "model": self.model_name, 
+            "prompt": prompt, 
+            "stream": False, 
+            "format": "json"
+        }
 
         try:
             with httpx.Client(timeout=60.0) as client:
